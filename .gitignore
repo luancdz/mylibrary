@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.idea/
+
+# Documents
+*.docx
+
+# Local database
+*.sqlite3
+
+# Temporary/backup files
+*.bak
+.~lock*

@@ -1,0 +1,26 @@
+from django.db import migrations, models
+
+
+class Migration(migrations.Migration):
+
+    initial = True
+
+    dependencies = [
+    ]
+
+    operations = [
+        migrations.CreateModel(
+            name='Livro',
+            fields=[
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('titulo', models.CharField(max_length=200)),
+                ('autor', models.CharField(max_length=150)),
+                ('ano_publicacao', models.PositiveIntegerField()),
+                ('copias_totais', models.PositiveIntegerField(default=1)),
+                ('copias_disponiveis', models.PositiveIntegerField(default=1)),
+            ],
+            options={
+                'ordering': ['titulo'],
+            },
+        ),
+    ]

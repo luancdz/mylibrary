@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Emprestimos</h2>
+<form method="post" class="row g-2 mb-4">
+    {% csrf_token %}
+    <div class="col-md-5">
+        <label for="{{ form.usuario.id_for_label }}" class="form-label">Usuario</label>
+        {{ form.usuario }}
+        {% if form.usuario.errors %}
+            <div class="text-danger">{{ form.usuario.errors }}</div>
+        {% endif %}
+    </div>
+    <div class="col-md-5">
+        <label for="{{ form.livro.id_for_label }}" class="form-label">Livro</label>
+        {{ form.livro }}
+        {% if form.livro.errors %}
+            <div class="text-danger">{{ form.livro.errors }}</div>
+        {% endif %}
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-primary mt-md-4">Registrar</button>
+    </div>
+    {% if form.non_field_errors %}
+        <div class="col-12 text-danger">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+</form>
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Usuario</th>
+        <th>Livro</th>
+        <th>Status</th>
+        <th>Emprestimo</th>
+        <th>Devolucao</th>
+        <th>Acoes</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for emprestimo in emprestimos %}
+        <tr>
+            <td>{{ emprestimo.usuario.nome }}</td>
+            <td>{{ emprestimo.livro.titulo|default:"Livro removido" }}</td>
+            <td>{{ emprestimo.get_status_display }}</td>
+            <td>{{ emprestimo.data_emprestimo }}</td>
+            <td>{{ emprestimo.data_devolucao|default:"-" }}</td>
+            <td>
+                {% if emprestimo.status == "ABERTO" %}
+                    <form method="post" action="{% url 'emprestimos:devolver' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="emprestimo_id" value="{{ emprestimo.id }}">
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">Registrar devolucao</button>
+                    </form>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="6">Nenhum emprestimo cadastrado.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

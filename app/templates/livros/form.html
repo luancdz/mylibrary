@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-3">{% if object %}Editar livro{% else %}Novo livro{% endif %}</h2>
+<form method="post" class="card card-body">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a class="btn btn-outline-secondary" href="{% url 'livros:lista' %}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

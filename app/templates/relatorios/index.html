@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Relatorios</h2>
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card card-body">
+            <small class="text-muted">Livros cadastrados</small>
+            <strong class="fs-4">{{ total_livros }}</strong>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-body">
+            <small class="text-muted">Usuarios cadastrados</small>
+            <strong class="fs-4">{{ total_usuarios }}</strong>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-body">
+            <small class="text-muted">Emprestimos em aberto</small>
+            <strong class="fs-4">{{ emprestimos_abertos }}</strong>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-body">
+            <small class="text-muted">Emprestimos devolvidos</small>
+            <strong class="fs-4">{{ emprestimos_devolvidos }}</strong>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card card-body">
+            <small class="text-muted">Total de copias</small>
+            <strong class="fs-4">{{ total_copias }}</strong>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-body">
+            <small class="text-muted">Copias disponiveis</small>
+            <strong class="fs-4">{{ copias_disponiveis }}</strong>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-body">
+            <small class="text-muted">Copias emprestadas</small>
+            <strong class="fs-4">{{ copias_emprestadas }}</strong>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <h4>Livros mais emprestados</h4>
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Titulo</th>
+                <th>Autor</th>
+                <th>Emprestimos</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for livro in livros_mais_emprestados %}
+                <tr>
+                    <td>{{ livro.titulo }}</td>
+                    <td>{{ livro.autor }}</td>
+                    <td>{{ livro.total_emprestimos }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="3">Sem dados de emprestimo.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="col-lg-6">
+        <h4>Emprestimos em aberto</h4>
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Usuario</th>
+                <th>Livro</th>
+                <th>Data</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for emprestimo in emprestimos_abertos_lista %}
+                <tr>
+                    <td>{{ emprestimo.usuario.nome }}</td>
+                    <td>{{ emprestimo.livro.titulo }}</td>
+                    <td>{{ emprestimo.data_emprestimo }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="3">Nao ha emprestimos em aberto.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
